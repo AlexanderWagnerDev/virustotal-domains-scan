@@ -9,7 +9,8 @@
 
 ## English
 
-Automated VirusTotal domain scanner with web interface, real-time logging, and email notifications. Scans multiple domains sequentially and provides detailed security reports.
+Automated VirusTotal domain scanner with web interface, real-time logging, and email notifications.
+Scans multiple domains sequentially and provides detailed security reports.
 
 ### Features
 
@@ -35,29 +36,34 @@ Automated VirusTotal domain scanner with web interface, real-time logging, and e
 ### Installation
 
 1. **Clone repository** to your webspace
+
    ```bash
    git clone https://github.com/AlexanderWagnerDev/virustotal-domains-scan.git
    cd virustotal-domains-scan
    ```
 
 2. **Install PHPMailer** (if not included)
+
    ```bash
    # Download from https://github.com/PHPMailer/PHPMailer
    # Extract to ./PHPMailer/ directory
    ```
 
 3. **Create data directory**
+
    ```bash
    mkdir -p data
    chmod 755 data
    ```
 
 4. **Copy configuration file**
+
    ```bash
    cp .env.example .env
    ```
 
 5. **Edit `.env` file** with your credentials:
+
    ```env
    # Get your API key from https://www.virustotal.com/gui/my-apikey
    VT_API_KEY=your_virustotal_api_key_here
@@ -84,25 +90,26 @@ Automated VirusTotal domain scanner with web interface, real-time logging, and e
 6. **Protect `.env` file** (see `.htaccess.example`)
 
 7. **Access the scanner**
-   ```
+
+   ```text
    https://yourdomain.com/path/to/domains-scan.php
    ```
 
 ### Configuration
 
-| Variable | Description | Example |
-|----------|-------------|----------|
-| `VT_API_KEY` | VirusTotal API key | `abc123...` |
-| `DOMAINS` | Comma-separated domain list | `example.com,test.org` |
-| `DATA_DIR` | Directory for logs and JSON results | `/var/www/data` |
-| `SMTP_HOST` | SMTP server hostname | `smtp.gmail.com` |
-| `SMTP_PORT` | SMTP port (usually 465 or 587) | `465` |
-| `SMTP_USER` | SMTP username | `user@gmail.com` |
-| `SMTP_FROM` | Email sender address | `scanner@domain.com` |
-| `SMTP_PASS` | SMTP password/app password | `yourpassword` |
-| `TO_EMAIL` | Report recipient email | `admin@domain.com` |
-| `CRON_USER` | Optional HTTP Auth username | `admin` |
-| `CRON_PASS` | Optional HTTP Auth password | `securepass` |
+| Variable     | Description                         | Example                |
+| ------------ | ----------------------------------- | ---------------------- |
+| `VT_API_KEY` | VirusTotal API key                  | `abc123...`            |
+| `DOMAINS`    | Comma-separated domain list         | `example.com,test.org` |
+| `DATA_DIR`   | Directory for logs and JSON results | `/var/www/data`        |
+| `SMTP_HOST`  | SMTP server hostname                | `smtp.gmail.com`       |
+| `SMTP_PORT`  | SMTP port (usually 465 or 587)      | `465`                  |
+| `SMTP_USER`  | SMTP username                       | `user@gmail.com`       |
+| `SMTP_FROM`  | Email sender address                | `scanner@domain.com`   |
+| `SMTP_PASS`  | SMTP password/app password          | `yourpassword`         |
+| `TO_EMAIL`   | Report recipient email              | `admin@domain.com`     |
+| `CRON_USER`  | Optional HTTP Auth username         | `admin`                |
+| `CRON_PASS`  | Optional HTTP Auth password         | `securepass`           |
 
 ### Usage
 
@@ -129,6 +136,7 @@ Automated VirusTotal domain scanner with web interface, real-time logging, and e
    - **E-Mail notification:** Optional
 
 **For standard cron:**
+
 ```bash
 # Daily scan at 3:00 AM
 0 3 * * * curl -u "admin:password" "https://yourdomain.com/domains-scan.php?start=1" > /dev/null 2>&1
@@ -136,15 +144,15 @@ Automated VirusTotal domain scanner with web interface, real-time logging, and e
 
 ### API Endpoints
 
-| Endpoint | Description | Output |
-|----------|-------------|--------|
-| `domains-scan.php` | Main dashboard | HTML UI |
-| `?start=1` | Trigger full scan | Text status |
-| `?status=1` | Log viewer (auto-refresh) | HTML log view |
+| Endpoint           | Description               | Output        |
+| ------------------ | ------------------------- | ------------- |
+| `domains-scan.php` | Main dashboard            | HTML UI       |
+| `?start=1`         | Trigger full scan         | Text status   |
+| `?status=1`        | Log viewer (auto-refresh) | HTML log view |
 
 ### File Structure
 
-```
+```text
 virustotal-domains-scan/
 ├── domains-scan.php      # Main scanner script
 ├── .env                  # Configuration (DO NOT COMMIT!)
@@ -197,12 +205,14 @@ The scanner sends HTML emails containing:
 ### Troubleshooting
 
 #### Scan fails immediately
+
 - Check `data/scan.log` for errors
 - Verify `.env` configuration (API key, domains)
 - Ensure `data/` directory is writable: `chmod 755 data`
 - Check PHP error log
 
 #### Email not received
+
 - Verify SMTP credentials in `.env`
 - Check spam/junk folder
 - For Gmail: Enable "Less secure app access" or use App Password
@@ -210,17 +220,20 @@ The scanner sends HTML emails containing:
 - Check `scan.log` for email errors
 
 #### API rate limit exceeded
+
 - Free tier: 4 requests/minute
 - Scanner waits 15 seconds between requests
 - Reduce number of domains or upgrade API plan
 
 #### Blank/empty results
+
 - Verify API key is valid
 - Check domain names (no http://, just domain)
 - Some domains may not be in VirusTotal database yet
 - Check `last_result.json` for raw data
 
 #### Webcron not working
+
 - Verify HTTP Auth credentials match `.env`
 - Test URL manually with Basic Auth
 - Check Webcron execution log in hosting panel
@@ -261,7 +274,9 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## Deutsch
 
-Automatisierter VirusTotal Domain-Scanner mit Web-Interface, Echtzeit-Logging und E-Mail-Benachrichtigungen. Scannt mehrere Domains sequenziell und liefert detaillierte Sicherheitsberichte.
+Automatisierter VirusTotal Domain-Scanner mit Web-Interface, Echtzeit-Logging und
+E-Mail-Benachrichtigungen. Scannt mehrere Domains sequenziell und liefert detaillierte
+Sicherheitsberichte.
 
 ### Features
 
@@ -287,29 +302,34 @@ Automatisierter VirusTotal Domain-Scanner mit Web-Interface, Echtzeit-Logging un
 ### Installation
 
 1. **Repository klonen** auf deinen Webspace
+
    ```bash
    git clone https://github.com/AlexanderWagnerDev/virustotal-domains-scan.git
    cd virustotal-domains-scan
    ```
 
 2. **PHPMailer installieren** (falls nicht enthalten)
+
    ```bash
    # Download von https://github.com/PHPMailer/PHPMailer
    # Entpacken ins ./PHPMailer/ Verzeichnis
    ```
 
 3. **Datenverzeichnis erstellen**
+
    ```bash
    mkdir -p data
    chmod 755 data
    ```
 
 4. **Konfigurationsdatei kopieren**
+
    ```bash
    cp .env.example .env
    ```
 
 5. **`.env` Datei bearbeiten** mit deinen Zugangsdaten:
+
    ```env
    # API Key von https://www.virustotal.com/gui/my-apikey
    VT_API_KEY=dein_virustotal_api_key
@@ -336,25 +356,26 @@ Automatisierter VirusTotal Domain-Scanner mit Web-Interface, Echtzeit-Logging un
 6. **`.env` Datei schützen** (siehe `.htaccess.example`)
 
 7. **Scanner aufrufen**
-   ```
+
+   ```text
    https://deinedomain.de/pfad/zu/domains-scan.php
    ```
 
 ### Konfiguration
 
-| Variable | Beschreibung | Beispiel |
-|----------|--------------|----------|
-| `VT_API_KEY` | VirusTotal API Schlüssel | `abc123...` |
-| `DOMAINS` | Komma-getrennte Domain-Liste | `beispiel.de,test.org` |
-| `DATA_DIR` | Verzeichnis für Logs und JSON | `/var/www/data` |
-| `SMTP_HOST` | SMTP Server Hostname | `smtp.gmail.com` |
-| `SMTP_PORT` | SMTP Port (meist 465 oder 587) | `465` |
-| `SMTP_USER` | SMTP Benutzername | `user@gmail.com` |
-| `SMTP_FROM` | E-Mail Absender-Adresse | `scanner@domain.de` |
-| `SMTP_PASS` | SMTP Passwort/App-Passwort | `deinpasswort` |
-| `TO_EMAIL` | Empfänger E-Mail | `admin@domain.de` |
-| `CRON_USER` | Optional HTTP Auth Benutzername | `admin` |
-| `CRON_PASS` | Optional HTTP Auth Passwort | `sicherespasswort` |
+| Variable     | Beschreibung                    | Beispiel               |
+| ------------ | ------------------------------- | ---------------------- |
+| `VT_API_KEY` | VirusTotal API Schlüssel        | `abc123...`            |
+| `DOMAINS`    | Komma-getrennte Domain-Liste    | `beispiel.de,test.org` |
+| `DATA_DIR`   | Verzeichnis für Logs und JSON   | `/var/www/data`        |
+| `SMTP_HOST`  | SMTP Server Hostname            | `smtp.gmail.com`       |
+| `SMTP_PORT`  | SMTP Port (meist 465 oder 587)  | `465`                  |
+| `SMTP_USER`  | SMTP Benutzername               | `user@gmail.com`       |
+| `SMTP_FROM`  | E-Mail Absender-Adresse         | `scanner@domain.de`    |
+| `SMTP_PASS`  | SMTP Passwort/App-Passwort      | `deinpasswort`         |
+| `TO_EMAIL`   | Empfänger E-Mail                | `admin@domain.de`      |
+| `CRON_USER`  | Optional HTTP Auth Benutzername | `admin`                |
+| `CRON_PASS`  | Optional HTTP Auth Passwort     | `sicherespasswort`     |
 
 ### Verwendung
 
@@ -381,6 +402,7 @@ Automatisierter VirusTotal Domain-Scanner mit Web-Interface, Echtzeit-Logging un
    - **E-Mail Benachrichtigung:** Optional
 
 **Für Standard-Cron:**
+
 ```bash
 # Täglicher Scan um 3:00 Uhr
 0 3 * * * curl -u "admin:passwort" "https://deinedomain.de/domains-scan.php?start=1" > /dev/null 2>&1
@@ -388,15 +410,15 @@ Automatisierter VirusTotal Domain-Scanner mit Web-Interface, Echtzeit-Logging un
 
 ### API Endpunkte
 
-| Endpunkt | Beschreibung | Ausgabe |
-|----------|--------------|--------|
-| `domains-scan.php` | Haupt-Dashboard | HTML UI |
-| `?start=1` | Kompletten Scan starten | Text-Status |
-| `?status=1` | Log-Viewer (Auto-Refresh) | HTML Log-Ansicht |
+| Endpunkt           | Beschreibung              | Ausgabe          |
+| ------------------ | ------------------------- | ---------------- |
+| `domains-scan.php` | Haupt-Dashboard           | HTML UI          |
+| `?start=1`         | Kompletten Scan starten   | Text-Status      |
+| `?status=1`        | Log-Viewer (Auto-Refresh) | HTML Log-Ansicht |
 
 ### Dateistruktur
 
-```
+```text
 virustotal-domains-scan/
 ├── domains-scan.php      # Haupt-Scanner-Skript
 ├── .env                  # Konfiguration (NICHT COMMITTEN!)
@@ -449,12 +471,14 @@ Der Scanner sendet HTML-E-Mails mit:
 ### Fehlersuche
 
 #### Scan schlägt sofort fehl
+
 - Prüfe `data/scan.log` auf Fehler
 - Verifiziere `.env` Konfiguration (API Key, Domains)
 - Stelle sicher dass `data/` beschreibbar ist: `chmod 755 data`
 - Prüfe PHP Error Log
 
 #### E-Mail nicht empfangen
+
 - Verifiziere SMTP-Zugangsdaten in `.env`
 - Prüfe Spam/Junk-Ordner
 - Für Gmail: Aktiviere "Zugriff für weniger sichere Apps" oder nutze App-Passwort
@@ -462,17 +486,20 @@ Der Scanner sendet HTML-E-Mails mit:
 - Prüfe `scan.log` auf E-Mail-Fehler
 
 #### API Rate Limit überschritten
+
 - Kostenlose Version: 4 Anfragen/Minute
 - Scanner wartet 15 Sekunden zwischen Anfragen
 - Reduziere Anzahl der Domains oder upgrade API-Plan
 
 #### Leere/keine Ergebnisse
+
 - Verifiziere dass API Key gültig ist
 - Prüfe Domain-Namen (kein http://, nur Domain)
 - Manche Domains sind möglicherweise noch nicht in VirusTotal-Datenbank
 - Prüfe `last_result.json` für Rohdaten
 
 #### Webcron funktioniert nicht
+
 - Verifiziere HTTP Auth Zugangsdaten mit `.env`
 - Teste URL manuell mit Basic Auth
 - Prüfe Webcron-Ausführungslog im Hosting-Panel
